@@ -1,7 +1,7 @@
 import os
 import sys
 from pathlib import Path
-from flask import Flask, redirect, session, url_for
+from flask import Flask, redirect, render_template, session, url_for
 from flask_mail import Mail
 
 try:
@@ -112,10 +112,13 @@ app.register_blueprint(voting_bp)
 
 
 @app.route('/')
-def index():
-    if session.get('user_id'):
-        return redirect(url_for('auth.dashboard'))
-    return redirect(url_for('auth.login'))
+def home():
+    return redirect('/login')
+
+
+@app.route('/login')
+def login():
+    return render_template('login.html')
 
 
 @app.route('/voting/login')
